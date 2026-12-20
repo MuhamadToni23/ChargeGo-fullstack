@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:3000/api
+@token = tempel_access_token_di_sini
+@stationId = tempel_id_charger_di_sini
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Muhamad Toni Kurniawan",
+  "email": "toni@example.com",
+  "password": "ChargeGo123"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "toni@example.com",
+  "password": "ChargeGo123"
+}
+
+### GET all stations (privat)
+GET {{baseUrl}}/stations
+Authorization: Bearer {{token}}
+
+### POST create station
+POST {{baseUrl}}/stations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "ChargeGo Sudirman",
+  "address": "Jl. Jenderal Sudirman, Jakarta",
+  "latitude": -6.2088,
+  "longitude": 106.8456,
+  "connectorType": "CCS2",
+  "powerKw": 50,
+  "availablePorts": 2,
+  "totalPorts": 4,
+  "isAvailable": true,
+  "pricePerKwh": 2500
+}
+
+### GET one station
+GET {{baseUrl}}/stations/{{stationId}}
+Authorization: Bearer {{token}}
+
+### PATCH station
+PATCH {{baseUrl}}/stations/{{stationId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "availablePorts": 3, "isAvailable": true }
+
+### DELETE station
+DELETE {{baseUrl}}/stations/{{stationId}}
+Authorization: Bearer {{token}}
+
+### Unauthorized check (remove Authorization header)
+GET {{baseUrl}}/stations

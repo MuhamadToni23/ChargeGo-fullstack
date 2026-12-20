@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chargego-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: chargego
+    ports:
+      - "5432:5432"
+    volumes:
+      - chargego_data:/var/lib/postgresql/data
+volumes:
+  chargego_data:
